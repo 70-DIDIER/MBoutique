@@ -1,23 +1,12 @@
-import Constants from 'expo-constants';
-import { Platform } from 'react-native';
-
 /**
- * URL de l'API Laravel. Ordre de résolution :
- * 1. EXPO_PUBLIC_API_URL (fichier .env du frontend) ;
- * 2. l'IP de la machine qui sert le bundle Metro (téléphone réel sur le même Wi-Fi) ;
- * 3. l'émulateur Android (10.0.2.2) ou localhost.
- * Le backend doit écouter sur toutes les interfaces : `php artisan serve --host 0.0.0.0`.
+ * URL de l'API Laravel : EXPO_PUBLIC_API_URL (fichier .env du frontend) si définie,
+ * sinon le serveur de production.
  */
 function resolveBaseUrl(): string {
   const fromEnv = process.env.EXPO_PUBLIC_API_URL;
   if (fromEnv) return fromEnv.replace(/\/$/, '');
 
-  if (Platform.OS === 'web') return 'http://localhost:8000/api';
-
-  const host = Constants.expoConfig?.hostUri?.split(':')[0];
-  if (host && host !== 'localhost' && host !== '127.0.0.1') return `http://${host}:8000/api`;
-
-  return Platform.OS === 'android' ? 'http://10.0.2.2:8000/api' : 'http://localhost:8000/api';
+  return 'https://mboutique.173-212-204-129.sslip.io/api';
 }
 
 export const API_URL = resolveBaseUrl();
